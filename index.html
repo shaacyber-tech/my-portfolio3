@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mishal Rafeek C M | SOC Analyst</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0070f3;
+            --bg-white: #ffffff;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --glass-border: rgba(0, 112, 243, 0.15);
+        }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        
+        body {
+            font-family: 'Inter', sans-serif; margin: 0; background-color: var(--bg-white);
+            color: var(--text-main); overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+
+        /* Particles */
+        #particles-js { position: fixed; width: 100vw; height: 100vh; z-index: 0; background: radial-gradient(circle at top right, #f0f7ff, #ffffff); }
+
+        /* INTRO SCREEN */
+        #intro-screen {
+            position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 5000; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px);
+            transition: 0.6s ease; text-align: center; padding: 20px; pointer-events: none; 
+        }
+        .intro-name, .intro-role, .enter-btn { pointer-events: auto; }
+        .intro-name { font-size: 4.5rem; font-weight: 800; margin: 0 0 15px 0; letter-spacing: -2px; background: linear-gradient(to right, #111, #555); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: fadeInUp 0.8s ease-out; }
+        .intro-role { font-size: 1.5rem; color: var(--primary-blue); font-weight: 500; margin: 0 0 40px 0; animation: fadeInUp 1s ease-out; }
+        .enter-btn { background: var(--primary-blue); color: #fff; padding: 16px 40px; font-size: 1.1rem; border-radius: 50px; border: none; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 25px rgba(0, 112, 243, 0.3); transition: all 0.3s; animation: fadeInUp 1.2s ease-out; }
+        .enter-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 35px rgba(0, 112, 243, 0.4); }
+
+        /* MAIN APP */
+        #main-portfolio { display: none; opacity: 0; transition: opacity 0.8s ease; }
+        header { position: fixed; top: 0; width: 100%; height: 75px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 0 10%; border-bottom: 1px solid rgba(0,0,0,0.05); pointer-events: auto; }
+        .logo { font-weight: 800; font-size: 1.2rem; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo i { color: var(--primary-blue); }
+        nav ul { list-style: none; display: flex; gap: 40px; }
+        nav a { text-decoration: none; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; transition: 0.2s; }
+        nav a:hover { color: var(--primary-blue); }
+
+        main-content { position: relative; z-index: 10; pointer-events: none; display: block; }
+        .section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 100px 20px 40px 20px; box-sizing: border-box; }
+        .hero-wrapper, .cert-header, .cert-container, footer { pointer-events: auto; }
+
+        /* HERO */
+        .name-card { background: rgba(255, 255, 255, 0.8); padding: 50px 40px; border-radius: 24px; border: 1px solid var(--glass-border); text-align: center; box-shadow: 0 20px 50px rgba(0, 112, 243, 0.05); margin-bottom: 20px;}
+        .main-name { font-size: 4rem; font-weight: 800; margin: 0; letter-spacing: -2px; line-height: 1; background: linear-gradient(to bottom right, #000, #444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .main-role { font-size: 1.4rem; color: var(--primary-blue); margin-top: 15px; font-weight: 600; }
+        .info-card { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); padding: 50px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.03); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        p.about { font-size: 1.15rem; line-height: 1.8; color: #444; margin-bottom: 40px; }
+        .skills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+        .skill-chip { background: #f0f7ff; color: var(--primary-blue); padding: 8px 20px; border-radius: 100px; font-weight: 600; font-size: 0.85rem; border: 1px solid rgba(0, 112, 243, 0.1); }
+        .links { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn { text-decoration: none; padding: 14px 30px; border-radius: 12px; font-weight: 600; font-size: 1rem; transition: 0.3s; display: flex; align-items: center; gap: 10px; }
+        .btn-blue { background: var(--primary-blue); color: #fff; box-shadow: 0 10px 20px rgba(0, 112, 243, 0.2); }
+        .btn-blue:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0, 112, 243, 0.3); }
+        .btn-outline { border: 1px solid #ddd; color: var(--text-main); }
+        .btn-outline:hover { background: #f9f9f9; transform: translateY(-3px); }
+
+        /* LEFT WHEEL + RIGHT PROJECTOR */
+        .cert-header { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 40px; }
+        
+        .cert-container { display: flex; align-items: center; width: 100%; max-width: 1000px; position: relative; padding: 20px; }
+
+        .wheel-col { position: relative; width: 350px; height: 350px; flex-shrink: 0; z-index: 10; }
+        .wheel-base { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 2px dashed rgba(0, 112, 243, 0.4); transform-origin: center; }
+        .wheel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, rgba(0,112,243,0.1), transparent); box-shadow: 0 0 30px rgba(0, 112, 243, 0.2); z-index: 5;}
+
+        .icon-wrapper { position: absolute; top: 50%; left: 50%; width: 70px; height: 70px; margin: -35px; z-index: 10;}
+        
+        .pos-1 { transform: rotate(0deg) translate(175px) rotate(0deg); }
+        .pos-2 { transform: rotate(120deg) translate(175px) rotate(-120deg); }
+        .pos-3 { transform: rotate(240deg) translate(175px) rotate(-240deg); }
+
+        .counter-spin { width: 100%; height: 100%; }
+
+        .cert-icon { width: 100%; height: 100%; background: #fff; border: 2px solid var(--primary-blue); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; color: var(--primary-blue); cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: 0.3s; }
+        .cert-icon:hover { background: var(--primary-blue); color: #fff; box-shadow: 0 0 25px var(--primary-blue); transform: scale(1.15); }
+
+        .projector-col { position: absolute; left: 330px; height: 350px; display: flex; align-items: center; width: calc(100% - 330px); z-index: 2010; pointer-events: none; }
+        .hologram-beam { width: 0; height: 250px; background: linear-gradient(to right, rgba(0, 112, 243, 0.8), rgba(0, 200, 255, 0.1) 80%, transparent); clip-path: polygon(0 48%, 0 52%, 100% 0, 100% 100%); transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); filter: drop-shadow(0 0 10px rgba(0, 112, 243, 0.5)); pointer-events: none; }
+
+        .cert-display {
+            opacity: 0; position: absolute; left: 50%; transform: translateY(-10px);
+            transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s; 
+            pointer-events: auto; display: flex; flex-direction: column; align-items: center;
+            background: #fff; padding: 15px; border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 112, 243, 0.2); border: 1px solid rgba(0, 112, 243, 0.2);
+            z-index: 10;
+        }
+
+        .cert-display.active { opacity: 1; transform: translateY(0); }
+        .cert-display img { max-width: 350px; border-radius: 8px; border: 1px solid #eee; }
+
+        /* INVISIBLE OVERLAY FOR CLICK OUTSIDE */
+        .click-outside-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100vh;
+            z-index: 2000; cursor: pointer; pointer-events: auto !important; background: rgba(0, 0, 0, 0.01); 
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-up-fade { animation: fadeInUp 0.8s ease-out forwards; }
+
+        footer { padding: 40px; text-align: center; color: var(--text-muted); font-weight: 500; border-top: 1px solid #eee; background: #fff; pointer-events: auto; width: 100%;}
+
+        @media (max-width: 1000px) { .cert-container { transform: scale(0.8); transform-origin: left center; } }
+        @media (max-width: 768px) { header { padding: 0 5%; } .intro-name { font-size: 2.5rem; } .main-name { font-size: 2.8rem; } .cert-container { transform: scale(0.65); justify-content: center;} .projector-col { left: 250px; } }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="click-outside-overlay" id="click-overlay" onclick="closeProjector()"></div>
+
+    <div id="intro-screen">
+        <h1 class="intro-name">Mishal Rafeek C M</h1>
+        <h3 class="intro-role">Aspiring SOC Analyst & Cyber Security Enthusiast</h3>
+        <button class="enter-btn" onclick="enterSite()">
+            Enter to the site <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <div id="main-portfolio">
+        <header>
+            <a href="#home" class="logo"><i class="fa-solid fa-bolt"></i> MISHA_SEC</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">About</a></li>
+                    <li><a href="#cert-section">Work</a></li>
+                    <li><a href="mailto:mishalrafeek0@gmail.com">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main-content>
+            <section class="section" id="home">
+                <div class="hero-wrapper slide-up-fade">
+                    <div class="name-card">
+                        <h1 class="main-name">Mishal Rafeek C M</h1>
+                        <div class="main-role">Aspiring SOC Analyst</div>
+                    </div>
+                    <div class="info-card">
+                        <p class="about">
+                            I am a dedicated cybersecurity professional focused on network defense and threat hunting. Coming from a BCA background with MERN stack experience, I understand web architecture deeply, allowing me to better secure vulnerabilities. I am actively building my SOC skills through continuous practical labs.
+                        </p>
+                        <div class="skills">
+                            <span class="skill-chip">TryHackMe</span>
+                            <span class="skill-chip">Network Security</span>
+                            <span class="skill-chip">Nmap</span>
+                            <span class="skill-chip">SIEM</span>
+                            <span class="skill-chip">Linux</span>
+                        </div>
+                        
+                        <div class="links">
+                            <a href="https://tryhackme.com/p/shaacyber" target="_blank" class="btn btn-blue"><i class="fa-solid fa-shield"></i> TryHackMe</a>
+                            <a href="https://www.linkedin.com/in/mishal-rafeek-cm" target="_blank" class="btn btn-outline"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mishalrafeekcm@gmail.com" target="_blank" class="btn btn-outline">
+                                <i class="fa-solid fa-envelope"></i> Email Me
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="cert-section">
+                <h2 class="cert-header">Certified Achievements</h2>
+                
+                <div class="cert-container">
+                    
+                    <div class="wheel-col">
+                        <div class="wheel-base" id="dynamic-wheel">
+                            
+                            <div class="icon-wrapper pos-1">
+                                <div class="counter-spin">
+                                    <div class="cert-icon" onclick="fireProjector('https://via.placeholder.com/800x550/0f172a/0070f3?text=Polytechnic+Diploma', 0)" title="View Diploma">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="icon-wrapper pos-2">
+                                <div class="counter-spin">
+                                    <div class="cert-icon" onclick="fireProjector('https://via.placeholder.com/800x550/0f172a/0070f3?text=Cyber+Security+Analyst', 120)" title="View CSA">
+                                        <i class="fa-solid fa-user-shield"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="icon-wrapper pos-3">
+                                <div class="counter-spin">
+                                    <div class="cert-icon" onclick="fireProjector('https://via.placeholder.com/800x550/0f172a/0070f3?text=Vectorux+Internship', 240)" title="View Internship">
+                                        <i class="fa-solid fa-file-contract"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="wheel-center"></div>
+                    </div>
+
+                    <div class="projector-col">
+                        <div class="hologram-beam" id="beam"></div>
+                        <div class="cert-display" id="cert-display">
+                            <img id="cert-image-source" src="" alt="Certificate">
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main-content>
+
+        <footer>
+            <p>&copy; 2026 Mishal Rafeek C M. Designed for Digital Trust.</p>
+        </footer>
+    </div> 
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": { "number": { "value": 60, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#0070f3" }, "shape": { "type": "circle" }, "opacity": { "value": 0.4 }, "size": { "value": 3 }, "line_linked": { "enable": true, "distance": 150, "color": "#0070f3", "opacity": 0.2, "width": 1 }, "move": { "enable": true, "speed": 1.5 } },
+            "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true }, "modes": { "grab": { "distance": 150, "line_linked": { "opacity": 0.8 } }, "push": { "particles_nb": 4 } } },
+            "retina_detect": true
+        });
+
+        function enterSite() {
+            const introScreen = document.getElementById('intro-screen');
+            const mainPortfolio = document.getElementById('main-portfolio');
+            introScreen.style.opacity = '0'; introScreen.style.transform = 'translateY(-20px)';
+            setTimeout(() => { introScreen.style.display = 'none'; mainPortfolio.style.display = 'block'; setTimeout(() => { mainPortfolio.style.opacity = '1'; }, 50); }, 600); 
+        }
+
+        // ROTATION ENGINE
+        const wheel = document.getElementById('dynamic-wheel');
+        const counterSpins = document.querySelectorAll('.counter-spin');
+        let currentAngle = 0;
+        let isProjecting = false;
+        let spinInterval;
+
+        function updateCounterSpins(angle) {
+            counterSpins.forEach(el => {
+                el.style.transform = `rotate(${-angle}deg)`;
+            });
+        }
+
+        function startSpin() {
+            spinInterval = setInterval(() => {
+                if(!isProjecting) {
+                    currentAngle -= 0.5; 
+                    wheel.style.transform = `rotate(${currentAngle}deg)`;
+                    updateCounterSpins(currentAngle); 
+                }
+            }, 30);
+        }
+        
+        startSpin();
+
+        function fireProjector(imgUrl, nodeOffset) {
+            if(isProjecting) return; 
+            isProjecting = true;
+            clearInterval(spinInterval); 
+
+            document.getElementById('click-overlay').style.display = 'block';
+
+            let currentAbsPos = (currentAngle + nodeOffset) % 360;
+            if (currentAbsPos < 0) currentAbsPos += 360; 
+            
+            let degreesToRotate = 360 - currentAbsPos;
+            let targetAngle = currentAngle + degreesToRotate;
+            
+            wheel.style.transition = 'transform 1s cubic-bezier(0.25, 1, 0.5, 1)'; 
+            wheel.style.transform = `rotate(${targetAngle}deg)`;
+            
+            counterSpins.forEach(el => {
+                el.style.transition = 'transform 1s cubic-bezier(0.25, 1, 0.5, 1)';
+                el.style.transform = `rotate(${-targetAngle}deg)`;
+            });
+            
+            currentAngle = targetAngle;
+
+            setTimeout(() => {
+                document.getElementById('cert-image-source').src = imgUrl;
+                document.getElementById('beam').style.width = '100%'; 
+                document.getElementById('cert-display').classList.add('active');
+            }, 1000);
+        }
+
+        function closeProjector() {
+            if(!isProjecting) return; 
+
+            document.getElementById('click-overlay').style.display = 'none';
+            document.getElementById('cert-display').classList.remove('active');
+            document.getElementById('beam').style.width = '0';
+            
+            setTimeout(() => {
+                wheel.style.transition = 'none'; 
+                counterSpins.forEach(el => el.style.transition = 'none'); 
+                isProjecting = false;
+                startSpin(); 
+            }, 600);
+        }
+    </script>
+</body>
+</html>
